@@ -22,7 +22,7 @@ from google.api_core.retry import Retry
 from google.cloud import bigquery, storage, pubsub_v1
 
 if dsn := os.environ.get("SENTRY_DSN"):
-    sentry_sdk.init(dsn=dsn, enable_tracing=True)
+    sentry_sdk.init(dsn=dsn, traces_sample_rate=0.01)
 
 _cattr = cattr.Converter()
 _cattr.register_unstructure_hook(
